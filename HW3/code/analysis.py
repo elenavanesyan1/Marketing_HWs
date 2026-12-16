@@ -25,7 +25,7 @@ def distribution(z, extra, model, sign=1):
     surv = gammaincc(a,v) if q>0 else gammainc(a,v)
     return np.log(np.maximum(surv,1e-300)), np.log(abs(q))+a*np.log(a)+a*q*w-v-gammaln(a)-np.log(s)
 
-def fit_model(X,t,e,model,start=None):
+def fit_model(X,t,e,model,start=None, inference=True):
     p=X.shape[1]; k=0 if model=='Exponential' else (2 if model=='Generalized gamma' else 1)
     logt=np.log(t)
     def objective(theta,sign):
@@ -36,8 +36,11 @@ def fit_model(X,t,e,model,start=None):
     bounds=[(None,None)]*p + ([(-3,3)] if k else []) + ([(-3,2)] if k==2 else [])
     results=[(minimize(objective,initial,args=(sign,),method='L-BFGS-B',bounds=bounds,options={'maxiter':2000,'ftol':1e-12,'gtol':1e-5}),sign) for sign in ([1,-1] if k==2 else [1])]
     r,sign=min(results,key=lambda pair:pair[0].fun)
-    h=approx_hess(r.x,lambda a:objective(a,sign)); cov=np.linalg.pinv(h)
-    se=np.sqrt(np.where(np.diag(cov)>0,np.diag(cov),np.nan)); pv=2*norm.sf(abs(r.x/se))
+    if inference:
+        h=approx_hess(r.x,lambda a:objective(a,sign)); cov=np.linalg.pinv(h)
+        se=np.sqrt(np.where(np.diag(cov)>0,np.diag(cov),np.nan)); pv=2*norm.sf(abs(r.x/se))
+    else:
+        se=pv=np.full(len(r.x),np.nan)
     return dict(model=model,theta=r.x,sign=sign,p=p,nll=r.fun,aic=2*len(r.x)+2*r.fun,bic=np.log(len(t))*len(r.x)+2*r.fun,success=r.success,se=se,pvalues=pv)
 
 def survival(fit,X,times):

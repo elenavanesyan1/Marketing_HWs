@@ -31,7 +31,9 @@ The original dataset is in `input/`, generated tables and fitted model are in `o
 - `output/model_comparison.csv`, `images/survival_curves.png`: comparison of all five models.
 - `output/customer_clv.csv`, `output/segments_*.csv`, `images/segment_clv.png`: customer and segment value estimates.
 - `output/retention_sensitivity.csv`: alternative risk thresholds and intervention effectiveness assumptions.
+- `output/feature_selection.csv`: grouped likelihood-ratio tests at each elimination step.
+- `images/retention_targets.png`: annual churn risk versus remaining CLV.
 
 ## Assumptions and limitations
 
-Tenure is treated as months; remaining CLV is conditional on current tenure for active customers, and zero for churned customers. Monthly contribution margin (20 currency units), annual discount (10%), forecast horizon (60 months), and intervention effectiveness (20%) are illustrative assumptions, since actual margins and treatment effects are unavailable. Model comparison and significance testing are exploratory and in-sample. The retention budget assumes a 30% risk threshold and a 12-month churn delay for 20% of otherwise-churning targets. It is a scenario, not a measured causal return on investment. The recommended pilot budget is half the discounted incremental contribution.
+Tenure is treated as months; profile-based CLV is calculated for every customer; remaining CLV is conditional on current tenure for active customers, and zero for churned customers. Monthly contribution margin (1,300 AMD), annual discount (10%), and forecast horizon (24 months) follow lecture slides 154–155; intervention effectiveness (20%) is an illustrative assumption, since actual margins and treatment effects are unavailable. Model comparison and significance testing are exploratory and in-sample. The retention budget assumes a 30% risk threshold and a 12-month churn delay for 20% of otherwise-churning targets. It is a scenario, not a measured causal return on investment. The recommended pilot budget is half the discounted incremental contribution.
