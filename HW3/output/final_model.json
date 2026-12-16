@@ -1,0 +1,44 @@
+{
+  "distribution": "Log-normal",
+  "columns": [
+    "Intercept",
+    "age",
+    "address",
+    "marital_Unmarried",
+    "voice_Yes",
+    "internet_Yes",
+    "custcat_E-service",
+    "custcat_Plus service",
+    "custcat_Total service"
+  ],
+  "parameters": [
+    2.5348981414062086,
+    0.36825758623683397,
+    0.42824129094331287,
+    -0.4473147034583429,
+    -0.46349479745738725,
+    -0.8405363983050665,
+    1.0258222824645211,
+    0.8225015300259678,
+    1.0132533653186588,
+    0.2830313494108355
+  ],
+  "shape_sign": 1,
+  "numeric_divisor": 10,
+  "numeric_columns": [
+    "age",
+    "address",
+    "income"
+  ],
+  "reference_categories": {
+    "region": "Zone 1",
+    "marital": "Married",
+    "ed": "College degree",
+    "retire": "No",
+    "gender": "Female",
+    "voice": "No",
+    "internet": "No",
+    "forward": "No",
+    "custcat": "Basic service"
+  }
+}
